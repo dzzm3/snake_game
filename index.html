@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇大作战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>SNAKE BATTLE</h1>
+
+        <!-- 难度选择界面 -->
+        <div class="menu-panel" id="menuPanel">
+            <h2>选择难度</h2>
+            <div class="difficulty-options">
+                <button class="diff-btn easy" data-diff="easy">
+                    <span class="diff-icon">🟢</span>
+                    <span class="diff-name">简单</span>
+                    <span class="diff-desc">1个对手 · 慢速</span>
+                </button>
+                <button class="diff-btn normal" data-diff="normal">
+                    <span class="diff-icon">🟡</span>
+                    <span class="diff-name">普通</span>
+                    <span class="diff-desc">2个对手 · 中速</span>
+                </button>
+                <button class="diff-btn hard" data-diff="hard">
+                    <span class="diff-icon">🔴</span>
+                    <span class="diff-name">困难</span>
+                    <span class="diff-desc">4个对手 · 快速</span>
+                </button>
+            </div>
+            <p class="menu-tip">消灭所有对手即可获胜！</p>
+        </div>
+
+        <div class="game-info">
+            <div class="score-box" id="scoreBox">
+                <div class="label">分数</div>
+                <div class="value" id="score">0</div>
+            </div>
+            <div class="score-box kill-box" id="killBox">
+                <div class="label">击杀</div>
+                <div class="value" id="kills">0</div>
+            </div>
+            <div class="score-box combo-box" id="comboBox">
+                <div class="label">连杀</div>
+                <div class="value" id="combo">0</div>
+            </div>
+            <div class="score-box high" id="highBox">
+                <div class="label">最高分</div>
+                <div class="value" id="highScore">0</div>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="420" height="420"></canvas>
+
+        <!-- 击杀提示 -->
+        <div class="kill-feed" id="killFeed"></div>
+
+        <div class="controls">
+            <button class="btn-start" id="startBtn">开始游戏</button>
+            <button class="btn-pause" id="pauseBtn" disabled>暂停</button>
+            <button class="btn-menu" id="menuBtn">返回菜单</button>
+            <button class="btn-music" id="musicBtn" title="音乐开关">🎵</button>
+        </div>
+        <div class="mobile-controls">
+            <div class="row">
+                <button class="dir-btn" data-dir="up">▲</button>
+            </div>
+            <div class="row">
+                <button class="dir-btn" data-dir="left">◀</button>
+                <button class="dir-btn" data-dir="down">▼</button>
+                <button class="dir-btn" data-dir="right">▶</button>
+            </div>
+        </div>
+        <p class="tip">↑↓←→ 或 WASD 控制 · 空格暂停 · 消灭所有对手获胜</p>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
